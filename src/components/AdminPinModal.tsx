@@ -78,8 +78,8 @@ export function AdminPinModal({
         <form onSubmit={handleVerifyPin} className="space-y-4">
           <div>
             <label className="block text-[10px] font-bold text-white/60 uppercase tracking-widest mb-1.5 flex items-center justify-between">
-              <span>ADMIN PINCODE REQUIRED</span>
-              <span className="text-blue-400 font-mono">CODE: 11225544</span>
+              <span>ADMIN SECURITY PASSWORD REQUIRED</span>
+              <span className="text-blue-400 font-mono">ENCRYPTED</span>
             </label>
             <div className="relative">
               <input

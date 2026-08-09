@@ -168,10 +168,10 @@ export function Navbar({
             <button
               onClick={() => onRequestAdminAccess()}
               className="flex items-center gap-1.5 px-3 py-1.5 bg-amber-500/20 text-amber-300 border border-amber-500/30 font-black text-xs hover:bg-amber-500/30 transition-colors uppercase"
-              title="Admin Panel Locked. Enter PIN 11225544 to access"
+              title="Admin Panel Locked. Enter Security Password to access"
             >
               <KeyRound className="w-3.5 h-3.5" />
-              <span className="hidden xl:inline">PIN 11225544</span>
+              <span className="hidden xl:inline">UNLOCK ADMIN</span>
             </button>
           )}
 

@@ -315,7 +315,7 @@ export default function App() {
                   className="px-8 py-3.5 bg-blue-600 text-white font-black uppercase text-xs hover:bg-blue-500 transition-all shadow-xl shadow-blue-600/30 flex items-center justify-center gap-2 mx-auto"
                 >
                   <KeyRound className="w-4 h-4" />
-                  UNLOCK ADMIN PANEL (ENTER PIN 11225544)
+                  UNLOCK ADMIN PANEL
                 </button>
               </div>
             </div>
