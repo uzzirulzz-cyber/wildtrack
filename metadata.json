@@ -1,0 +1,6 @@
+{
+  "name": "Wild Track",
+  "description": "Hubstaff-inspired workforce time tracking, productivity activity telemetry, GPS geofencing, and hardware asset management system.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
