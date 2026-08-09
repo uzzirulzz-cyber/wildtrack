@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "Employee": {
+      "title": "Employee",
+      "description": "Employee profile record in the organization",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["Admin", "Manager", "HR", "Employee"] },
+        "department": { "type": "string" },
+        "designation": { "type": "string" },
+        "phone": { "type": "string" },
+        "location": { "type": "string" },
+        "joiningDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["Active", "On Leave", "Terminated"] },
+        "assignedDeviceIds": { "type": "array" }
+      },
+      "required": ["name", "email", "role", "department", "status"]
+    },
+    "Device": {
+      "title": "Device",
+      "description": "Tracked hardware device asset",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["Laptop", "Mobile", "Tablet", "Desktop"] },
+        "serialNumber": { "type": "string" },
+        "assignedTo": { "type": "string" },
+        "assignedEmployeeName": { "type": "string" },
+        "status": { "type": "string", "enum": ["Active", "Maintenance", "Decommissioned", "Lost/Stolen"] },
+        "osVersion": { "type": "string" },
+        "batteryLevel": { "type": "number" },
+        "isOnline": { "type": "boolean" },
+        "ipAddress": { "type": "string" },
+        "location": { "type": "object" },
+        "specifications": { "type": "object" }
+      },
+      "required": ["name", "type", "serialNumber", "status"]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "Daily employee attendance and time tracking record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "employeeId": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "date": { "type": "string" },
+        "checkIn": { "type": "string" },
+        "checkOut": { "type": "string" },
+        "workHours": { "type": "number" },
+        "status": { "type": "string", "enum": ["Present", "Late", "Absent", "Half Day"] },
+        "locationName": { "type": "string" }
+      },
+      "required": ["employeeId", "date", "status"]
+    },
+    "LeaveRequest": {
+      "title": "LeaveRequest",
+      "description": "Time-off and leave application request",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "employeeId": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "type": { "type": "string", "enum": ["Annual", "Sick", "Casual", "Maternity", "Paternity", "Unpaid"] },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected"] },
+        "appliedOn": { "type": "string" },
+        "approvedBy": { "type": "string" }
+      },
+      "required": ["employeeId", "type", "startDate", "endDate", "status"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "System security and administrative audit activity log",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "actorName": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "module": { "type": "string" },
+        "details": { "type": "string" },
+        "ipAddress": { "type": "string" },
+        "severity": { "type": "string", "enum": ["info", "warning", "critical"] }
+      },
+      "required": ["timestamp", "action", "module", "severity"]
+    },
+    "TrackingPolicy": {
+      "title": "TrackingPolicy",
+      "description": "Global telemetry and device geofence tracking policy",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "intervalMinutes": { "type": "number" },
+        "workingHoursOnly": { "type": "boolean" },
+        "workingDays": { "type": "array" },
+        "geofenceEnforced": { "type": "boolean" },
+        "notifyOnDeparture": { "type": "boolean" }
+      },
+      "required": ["enabled", "intervalMinutes"]
+    }
+  },
+  "firestore": {
+    "/employees/{employeeId}": {
+      "schema": { "$ref": "#/entities/Employee" },
+      "description": "Stores employee profiles"
+    },
+    "/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/Device" },
+      "description": "Stores company tracked assets"
+    },
+    "/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/Attendance" },
+      "description": "Stores daily attendance tracking records"
+    },
+    "/leaves/{leaveId}": {
+      "schema": { "$ref": "#/entities/LeaveRequest" },
+      "description": "Stores leave applications"
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Stores security and administrative audit logs"
+    },
+    "/tracking_policies/{policyId}": {
+      "schema": { "$ref": "#/entities/TrackingPolicy" },
+      "description": "Stores tracking and telemetry configurations"
+    }
+  }
+}

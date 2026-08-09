@@ -1,0 +1,85 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny all access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && (request.auth.token.email_verified == true || request.auth.provider_id == 'anonymous');
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Employees Collection
+    match /employees/{employeeId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn() 
+        && isValidId(employeeId)
+        && incoming().name is string && incoming().name.size() <= 100
+        && incoming().email is string && incoming().email.size() <= 150;
+      allow delete: if isSignedIn();
+    }
+
+    // Devices Collection
+    match /devices/{deviceId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn()
+        && isValidId(deviceId)
+        && incoming().name is string && incoming().name.size() <= 100;
+      allow delete: if isSignedIn();
+    }
+
+    // Attendance Collection
+    match /attendance/{attendanceId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn()
+        && isValidId(attendanceId)
+        && incoming().employeeId is string;
+      allow delete: if isSignedIn();
+    }
+
+    // Leaves Collection
+    match /leaves/{leaveId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn()
+        && isValidId(leaveId)
+        && incoming().employeeId is string;
+      allow delete: if isSignedIn();
+    }
+
+    // Audit Logs Collection
+    match /audit_logs/{logId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && isValidId(logId)
+        && incoming().action is string;
+      allow update, delete: if false; // Audit logs are append-only
+    }
+
+    // Tracking Policies Collection
+    match /tracking_policies/{policyId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn()
+        && isValidId(policyId);
+      allow delete: if isSignedIn();
+    }
+  }
+}
