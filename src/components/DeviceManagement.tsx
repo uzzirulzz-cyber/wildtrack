@@ -559,6 +559,261 @@ export function DeviceManagement({
           </div>
         </Modal>
       )}
+
+      {/* Register Asset Modal */}
+      {isAddModalOpen && (
+        <Modal
+          isOpen={true}
+          onClose={() => setIsAddModalOpen(false)}
+          title="+ REGISTER ASSET // HARDWARE TELEMETRY NODE"
+          subtitle="ENTERPRISE ASSET INDEXING & MESH REGISTRATION"
+          maxWidth="lg"
+        >
+          <form onSubmit={handleCreateSubmit} className="space-y-4 text-xs font-mono">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-white/60 uppercase font-bold text-[10px] mb-1">
+                  Asset / Node Name *
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. MacBook Pro M3 Node"
+                  value={formData.name || ''}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  className="w-full px-3 py-2 bg-white/5 border border-white/10 text-white placeholder:text-white/20 focus:border-emerald-500 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-white/60 uppercase font-bold text-[10px] mb-1">
+                  Device Category *
+                </label>
+                <select
+                  value={formData.deviceType || 'Laptop'}
+                  onChange={(e) => setFormData({ ...formData, deviceType: e.target.value as DeviceType })}
+                  className="w-full px-3 py-2 bg-black border border-white/10 text-white focus:border-emerald-500 focus:outline-none"
+                >
+                  {deviceTypes.map((t) => (
+                    <option key={t} value={t}>
+                      {t.toUpperCase()}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-white/60 uppercase font-bold text-[10px] mb-1">
+                  Manufacturer *
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="Apple, Dell, Lenovo, HP"
+                  value={formData.manufacturer || ''}
+                  onChange={(e) => setFormData({ ...formData, manufacturer: e.target.value })}
+                  className="w-full px-3 py-2 bg-white/5 border border-white/10 text-white placeholder:text-white/20 focus:border-emerald-500 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-white/60 uppercase font-bold text-[10px] mb-1">
+                  Model Designation
+                </label>
+                <input
+                  type="text"
+                  placeholder="MacBook Pro 14 / ThinkPad X1"
+                  value={formData.model || ''}
+                  onChange={(e) => setFormData({ ...formData, model: e.target.value })}
+                  className="w-full px-3 py-2 bg-white/5 border border-white/10 text-white placeholder:text-white/20 focus:border-emerald-500 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-white/60 uppercase font-bold text-[10px] mb-1">
+                  Serial Number (S/N)
+                </label>
+                <input
+                  type="text"
+                  placeholder="SN-9821034"
+                  value={formData.serialNumber || ''}
+                  onChange={(e) => setFormData({ ...formData, serialNumber: e.target.value })}
+                  className="w-full px-3 py-2 bg-white/5 border border-white/10 text-white placeholder:text-white/20 focus:border-emerald-500 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-white/60 uppercase font-bold text-[10px] mb-1">
+                  Operating System
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    placeholder="macOS / Windows 11"
+                    value={formData.os || ''}
+                    onChange={(e) => setFormData({ ...formData, os: e.target.value })}
+                    className="w-2/3 px-3 py-2 bg-white/5 border border-white/10 text-white focus:border-emerald-500 focus:outline-none"
+                  />
+                  <input
+                    type="text"
+                    placeholder="v14.5"
+                    value={formData.osVersion || ''}
+                    onChange={(e) => setFormData({ ...formData, osVersion: e.target.value })}
+                    className="w-1/3 px-3 py-2 bg-white/5 border border-white/10 text-white focus:border-emerald-500 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-white/60 uppercase font-bold text-[10px] mb-1">
+                  Same-WiFi SSID
+                </label>
+                <input
+                  type="text"
+                  placeholder="WILDTRACK-HQ-5G"
+                  value={formData.wifiSsid || ''}
+                  onChange={(e) => setFormData({ ...formData, wifiSsid: e.target.value })}
+                  className="w-full px-3 py-2 bg-white/5 border border-white/10 text-white placeholder:text-white/20 focus:border-emerald-500 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-white/60 uppercase font-bold text-[10px] mb-1">
+                  WiFi AP BSSID
+                </label>
+                <input
+                  type="text"
+                  placeholder="70:3A:0E:8F:21:04"
+                  value={formData.wifiBssid || ''}
+                  onChange={(e) => setFormData({ ...formData, wifiBssid: e.target.value })}
+                  className="w-full px-3 py-2 bg-white/5 border border-white/10 text-white placeholder:text-white/20 focus:border-emerald-500 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            {/* Specs detail section */}
+            <div className="p-3 bg-white/5 border border-white/10 space-y-3">
+              <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider block">
+                HARDWARE SPECIFICATIONS
+              </span>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-white/40 text-[9px] uppercase mb-1">Processor</label>
+                  <input
+                    type="text"
+                    placeholder="Apple M3 Pro / i7"
+                    value={formData.specs?.processor || ''}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        specs: { ...formData.specs, processor: e.target.value, ram: formData.specs?.ram || '', storage: formData.specs?.storage || '' }
+                      })
+                    }
+                    className="w-full px-2.5 py-1.5 bg-black border border-white/10 text-white text-[11px] focus:border-emerald-500 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-white/40 text-[9px] uppercase mb-1">RAM</label>
+                  <input
+                    type="text"
+                    placeholder="16 GB"
+                    value={formData.specs?.ram || ''}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        specs: { ...formData.specs, ram: e.target.value, processor: formData.specs?.processor || '', storage: formData.specs?.storage || '' }
+                      })
+                    }
+                    className="w-full px-2.5 py-1.5 bg-black border border-white/10 text-white text-[11px] focus:border-emerald-500 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-white/40 text-[9px] uppercase mb-1">Storage</label>
+                  <input
+                    type="text"
+                    placeholder="512 GB SSD"
+                    value={formData.specs?.storage || ''}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        specs: { ...formData.specs, storage: e.target.value, processor: formData.specs?.processor || '', ram: formData.specs?.ram || '' }
+                      })
+                    }
+                    className="w-full px-2.5 py-1.5 bg-black border border-white/10 text-white text-[11px] focus:border-emerald-500 focus:outline-none"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-3 flex items-center justify-end gap-3 border-t border-white/10">
+              <button
+                type="button"
+                onClick={() => setIsAddModalOpen(false)}
+                className="px-4 py-2 bg-white/10 text-white hover:bg-white/20 uppercase font-bold"
+              >
+                CANCEL
+              </button>
+              <button
+                type="submit"
+                className="px-5 py-2 bg-emerald-500 text-black hover:bg-emerald-400 uppercase font-black tracking-wider"
+              >
+                + REGISTER ASSET
+              </button>
+            </div>
+          </form>
+        </Modal>
+      )}
+
+      {/* Assign Device Modal */}
+      {assigningDevice && (
+        <Modal
+          isOpen={true}
+          onClose={() => setAssigningDevice(null)}
+          title={`ASSIGN ASSET: ${assigningDevice.name}`}
+          subtitle={`ASSET ID: #${assigningDevice.assetId}`}
+          maxWidth="md"
+        >
+          <div className="space-y-4 text-xs font-mono">
+            <div className="p-3 bg-white/5 border border-white/10">
+              <span className="text-white/40 text-[10px] uppercase block">CURRENT ASSIGNED USER</span>
+              <span className="font-bold text-white uppercase">
+                {assigningDevice.assignedEmployeeName || 'UNASSIGNED STOCK POOL'}
+              </span>
+            </div>
+
+            <div>
+              <label className="block text-white/60 uppercase font-bold text-[10px] mb-1.5">
+                SELECT EMPLOYEE FOR ASSIGNMENT
+              </label>
+              <select
+                defaultValue={assigningDevice.assignedEmployeeId || 'unassigned'}
+                onChange={async (e) => {
+                  const val = e.target.value === 'unassigned' ? null : e.target.value;
+                  await onAssignDevice(assigningDevice.id, val);
+                  setAssigningDevice(null);
+                }}
+                className="w-full px-3 py-2.5 bg-black border border-emerald-500/50 text-emerald-300 font-bold uppercase focus:border-emerald-400 focus:outline-none"
+              >
+                <option value="unassigned">-- UNASSIGNED (RETURN TO STOCK POOL) --</option>
+                {employees.map((emp) => (
+                  <option key={emp.id} value={emp.id}>
+                    {emp.name.toUpperCase()} ({emp.employeeId}) - {emp.department.toUpperCase()}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="pt-3 border-t border-white/10 flex justify-end">
+              <button
+                onClick={() => setAssigningDevice(null)}
+                className="px-4 py-2 bg-white/10 text-white uppercase font-bold"
+              >
+                CLOSE
+              </button>
+            </div>
+          </div>
+        </Modal>
+      )}
     </div>
   );
 }
